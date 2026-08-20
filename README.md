@@ -11,9 +11,19 @@ A pure tone audiometry screening application written with Qt 6 (C++/Widgets), de
 - **Patient feedback:** left click on the big "I HEARD THE TONE" button or the Space key.
 - Presses outside the stimulus window are counted as **false alarms** and printed on the report as a reliability indicator.
 - **Live audiogram** in standard clinical format: right ear = red O, left ear = blue X, inverted dB HL axis, logarithmic frequency axis, shaded normal-hearing zone, NR (no response) arrows.
-- **PDF report:** patient info, audiogram, threshold table, pure tone average (0.5-4 kHz) with hearing-loss classification (normal / mild / moderate / moderately severe / severe / profound), false alarm count, signature line.
+- **Detailed PDF report:** patient info, audiogram, threshold table, pure tone average (0.5-4 kHz) with hearing-loss classification (normal / mild / moderate / moderately severe / severe / profound), an automatic **FINDINGS** section (see below), false alarm count, notes and signature line - all on a single A4 page.
 - **Calibration screen** (Settings > Calibration): one-button **Auto Calibrate** (rising-level sweep on a normal-hearing listener sets all offsets automatically), plus per-frequency offset spinboxes with Play buttons for manual fine-tuning, a shared test level (dB HL) and an ear selector. Offsets persist via QSettings.
 - **Turkish (default) and English UI.** Switch under Settings > Language; the application offers to restart itself so the change takes effect immediately.
+
+## Report findings section
+
+Like a hospital audiometry report, the PDF includes an automatically generated FINDINGS section:
+
+- **Per-ear frequency detail:** every frequency above 25 dB HL is listed individually with its level and degree of loss (e.g. "Right ear: 8000 Hz: 50 dB HL (moderate hearing loss). Other frequencies are within normal limits."); NR frequencies are reported as no response at maximum level.
+- **High frequency average (4-8 kHz)** per ear with its own classification - this catches high-frequency losses that the 0.5-4 kHz pure tone average hides.
+- **Interaural asymmetry:** any per-frequency right-left difference of 15 dB or more is listed with the weaker side; otherwise the report states that no significant asymmetry was found.
+- **Audiogram configuration:** a high-frequency sloping pattern is flagged per ear when the 4-8 kHz average exceeds the 125-500 Hz average by 20 dB or more.
+- **Recommendation line:** if any loss above 25 dB HL or an asymmetry of 20 dB or more is present, the report advises evaluation with a calibrated clinical audiometer and an ENT/audiology consultation; otherwise it states that no clinically significant hearing loss was detected in this screening.
 
 ## Design standard
 
